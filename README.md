@@ -262,16 +262,34 @@ let b64Image = await window.delta.pickImage();
 // Returns: base64-encoded image string, e.g. "data:image/png;base64,..."
 ```
 
-### showAd
+### showAdPlusReward
 
-Show an ad with lifecycle hooks.
+Show a rewarded Delta ad to monetize your dApp. When a user completes an ad, your dApp earns USCT points. USCT points are convertible to USDT every month, and the converted USDT can be claimed and withdrawn through the USCT settlement page.
+
+Set `window.delta.adPlusListener` before calling `showAdPlusReward`. In addition to the usual lifecycle callbacks, the listener receives `onReward(amount)` when the user completes the ad.
 
 ```javascript
-window.delta.showAd("REWARDED_VIDEO_KEY", {
-    onShow() { console.log("Ad shown"); },
-    onClose() { console.log("Ad closed"); },
-    onError(err) { console.error(err); }
-});
+// Listener includes an additional onReward callback
+window.delta.adPlusListener = {
+  onShow() {
+    console.log("Reward ad shown");
+  },
+  onError(errorCode, errorMessage) {
+    console.log("Reward ad error:", errorCode, errorMessage);
+  },
+  onClick() {
+    console.log("Reward ad clicked");
+  },
+  onClose() {
+    console.log("Reward ad closed");
+  },
+  onReward(amount) {
+    console.log("Reward received:", amount);
+  }
+};
+
+// Show a rewarded ad
+window.delta.showAdPlusReward(dappId);
 ```
 
 ### translateText
